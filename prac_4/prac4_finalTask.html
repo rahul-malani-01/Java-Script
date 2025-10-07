@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+        // Rahul Malani
+    function getThickerBook(pages1, pages2) {
+    return pages1 > pages2 ? pages1 : pages2;
+}
+
+const bookFactorial = function (num) {
+    if (num < 0) return "Invalid Input";
+    let result = 1;
+    for (let i = 1; i <= num; i++) {
+        result *= i;
+    }
+    return result;
+};
+
+const checkLibraryNote = (note) => note.includes("Library");
+
+function secretShelf(password) {
+    const rareNote = "(Rare Book Note)";
+    return function (enteredPassword) {
+        return enteredPassword === password ? rareNote : "Access Denied";
+    };
+}
+
+let libraryName = "Smart Library";
+function scopeDemo() {
+    let bookCount = 500;
+    if (true) {
+        let tempBorrowedBooks = 5;
+        console.log("Block Scope:", tempBorrowedBooks);
+    }
+    console.log("Function Scope:", bookCount);
+}
+console.log("Global Scope:", libraryName);
+scopeDemo();
+
+function reverseISBN(isbn) {
+    try {
+        if (typeof isbn !== "number" || isNaN(isbn)) {
+            throw new Error("Invalid ISBN");
+        }
+        let isNegative = isbn < 0;
+        let reversed = parseInt(Math.abs(isbn).toString().split("").reverse().join(""));
+        return isNegative ? -reversed : reversed;
+    } catch (err) {
+        return "Error: " + err.message;
+    }
+}
+
+function isBookIdPalindrome(id) {
+    let str = id.toString();
+    return str === str.split("").reverse().join("");
+}
+
+function isTitlePalindrome(title) {
+    let cleaned = title.toLowerCase().replace(/[^a-z0-9]/g, "");
+    return cleaned === cleaned.split("").reverse().join("");
+}
+
+function sqrtPages(pages) {
+    try {
+        if (typeof pages !== "number" || isNaN(pages)) {
+            throw new Error("Invalid input");
+        }
+        if (pages < 0) {
+            throw new Error("Negative numbers not allowed");
+        }
+        return Math.sqrt(pages);
+    } catch (err) {
+        return "Error: " + err.message;
+    }
+}
+
+const isPrimeShelf = (num) => {
+    try {
+        if (typeof num !== "number" || !Number.isInteger(num)) {
+            throw new Error("Invalid shelf number");
+        }
+        if (num < 2) return false;
+        for (let i = 2; i <= Math.sqrt(num); i++) {
+            if (num % i === 0) return false;
+        }
+        return true;
+    } catch (err) {
+        return "Error: " + err.message;
+    }
+};
+
+function libraryMenu(option, input1, input2) {
+    switch (option) {
+        case 1:
+            return `Thicker book has: ${getThickerBook(input1, input2)} pages`;
+        case 2:
+            return `Library Ticket ID: ${bookFactorial(input1)}`;
+        case 3:
+            return `Note contains 'Library': ${checkLibraryNote(input1)}`;
+        case 4:
+            const shelf = secretShelf("abcd");
+            return shelf(input1);
+        case 5:
+            return `Reversed ISBN: ${reverseISBN(input1)}, Palindrome: ${isBookIdPalindrome(input1)}`;
+        case 6:
+            return `Title is Palindrome: ${isTitlePalindrome(input1)}`;
+        case 7:
+            return `Square root of pages: ${sqrtPages(input1)}`;
+        case 8:
+            return `Shelf number prime: ${isPrimeShelf(input1)}`;
+        default:
+            return "Invalid Option";
+    }
+}
+
+console.log(libraryMenu(1, 120, 350));
+console.log(libraryMenu(2, 5));
+console.log(libraryMenu(3, "This Library is digital."));
+console.log(libraryMenu(4, "abcd"));
+console.log(libraryMenu(5, 1221));
+console.log(libraryMenu(6, "Level"));
+console.log(libraryMenu(7, -400));
+console.log(libraryMenu(8, 13));
+</script>
+
+</body>
+</html>

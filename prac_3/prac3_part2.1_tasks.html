@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+        const arr1 = ["apple", "banana", "watermelon", "kiwi", "grapefruit"];
+
+        let longest = "";
+
+        for (let i = 0; i < arr1.length; i++) {
+            if (arr1[i].length > longest.length) {
+                longest = arr1[i];
+                }
+            }
+
+        console.log("The longest string is:", longest);
+        console.log("Task2")
+        let n = parseInt(prompt("Enter a number:"));
+        let a = 0, b = 1;
+
+        console.log("Fibonacci numbers up to", n + ":");
+        //rahul malani prn 088
+        while (a <= n) {
+            console.log(a);
+            let temp = a + b;
+            a = b;
+            b = temp;
+        }
+        console.log("Task3");
+        const randomNumber = Math.floor(Math.random() * 10) + 1;
+        let guess;
+
+        do {
+            guess = parseInt(prompt("Guess the number (between 1 and 10):"));
+        } while (guess !== randomNumber);
+
+        alert("Congratulations! You guessed it right: " + randomNumber);
+
+    </script>
+</body>
+</html>

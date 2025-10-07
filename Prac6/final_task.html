@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+        function formatName(text) {
+        let match = text.match(/Applicant:\s*([^\n]+)/i);
+        if (!match) return "";
+        return match[1]
+            .trim()
+            .split(/\s+/)
+            .map(w => w.charAt(0).toUpperCase() + w.slice(1).toLowerCase())
+            .join(" ");
+        }
+
+        function extractEmails(text) {
+            let emails = text.match(/[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}/g) || [];
+            emails = emails.map(e => e.toLowerCase());
+            return { primaryEmail: emails[0] || "", altEmails: emails.slice(1) };
+        }
+
+        function validatePhone(text) {
+            let match = text.match(/\+\d{1,3}-\d{10}/);
+            if (!match) return "Invalid phone number";
+            let number = match[0];
+            return /\+?\d{1,3}-[6-9]\d{9}/.test(number) ? number : "Invalid phone number";
+        }
+
+        function extractSkills(text) {
+            let match = text.match(/Skills:\s*([^\n]+)/i);
+            if (!match) return [];
+            return match[1]
+                .split(/[,|]/)
+                .map(s => s.trim())
+                .filter(Boolean);
+        }
+
+        function extractHashtags(text) {
+            return text.match(/#[A-Za-z0-9]+/g) || [];
+        }
+
+        function extractSalary(text) {
+            let match = text.match(/[$₹]?\s?([\d,]+)/);
+            return match ? parseInt(match[1].replace(/,/g, ""), 10) : 0;
+        }
+
+        function countWords(text) {
+            return text.trim().split(/\s+/).length;
+        }
+
+        function countVowels(text) {
+            let vowels = text.match(/[aeiou]/gi);
+            return vowels ? vowels.length : 0;
+        }
+
+        function analyzeApplication(application) {
+            let name = formatName(application);
+            let { primaryEmail, altEmails } = extractEmails(application);
+            let phone = validatePhone(application);
+            let skills = extractSkills(application);
+            let hashtags = extractHashtags(application);
+            let salary = extractSalary(application);
+            let wordCount = countWords(application);
+            let vowelCount = countVowels(application);
+
+        return {
+            applicant: name,
+            primaryEmail,
+            altEmails,
+            phone,
+            skills,
+            hashtags,
+            salary,
+            wordCount,
+            vowelCount
+        };
+        }
+
+        let application1 = `
+        Applicant: maRy annE thomPSON
+        Primary Email: mary.thompson@GMAIL.com
+        Alternate Email: thompson.mary@work.co.in
+        Contact: +91-9876543210
+        Skills: Java , HTML/CSS , ReactJS , Node.js , SQL
+        Cover: I am applying for the role of Full Stack Developer!!
+        Expected Salary: $ 75,000 per annum
+        Tags: #FullStack #Developer #Java #ReactJS #2025Goals
+        `;
+
+        console.log(analyzeApplication(application1));
+
+    </script>
+</body>
+</html>

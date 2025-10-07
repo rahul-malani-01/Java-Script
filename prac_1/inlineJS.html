@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+        const colors = ["red", "green", "blue", "yellow", "purple"];
+        // colors = ["orange", "pink", "cyan", "magenta", "brown"];
+        const[first,second] = colors;
+        console.log(first); 
+    </script>
+    <script>
+        const student = {id: 1, name: "Rahul", age: 20};
+        // name = "Rahul Malani";
+        const {id, name} = student;
+        console.log(name);
+    </script>
+    <script>
+        function greet(name = "guest") {
+            console.log(`Hello, ${name}!`);
+        }
+        greet("Rahul");
+    </script>
+    <script>
+        const add = (x, y) => x + y;
+        alert( `The sum of 5 and 10 is ${add(5, 10)}`);
+    </script>
+</body>
+</html>

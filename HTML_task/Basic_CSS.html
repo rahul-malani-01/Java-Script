@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>CSS Practice by Rahul</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #f0f0f0;
+      padding: 20px;
+      color: #333;
+    }
+
+    h1 {
+      color: #4CAF50;
+      text-align: center;
+    }
+
+    .highlight {
+      color: darkblue;
+      font-size: 18px;
+      padding: 10px;
+      border: 2px solid darkblue;
+      margin: 10px 0;
+    }
+
+    #special {
+      background-color: #ffe0b2;
+      padding: 10px;
+      border-left: 5px solid #ff9800;
+    }
+
+    .box {
+      width: 300px;
+      height: 100px;
+      border: 2px solid #333;
+      padding: 15px;
+      margin: 20px 0;
+      background-color: #fff;
+    }
+
+    .btn {
+      background-color: #2196F3;
+      color: white;
+      padding: 10px 20px;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: background-color 0.3s ease;
+    }
+
+    .btn:hover {
+      background-color: #0b7dda;
+    }
+  </style>
+
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <h1 style="font-size: 36px;">CSS Styling Demo[by Rahul]</h1> <!-- Inline CSS -->
+
+  <p class="highlight">This is styled using a <strong>class</strong>.</p>
+
+  <p id="special">This is styled using an <strong>ID selector</strong>.</p>
+
+  <div class="box">
+    <p>This box uses the CSS box model with width, height, margin, padding, and border.</p>
+  </div>
+
+  <button class="btn">Click Me</button>
+
+</body>
+</html>

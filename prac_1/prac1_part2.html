@@ -1,0 +1,27 @@
+  <!DOCTYPE html>
+  <html lang="en">
+  <head>
+      <meta charset="UTF-8">
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <title>Document</title>
+  </head>
+  <body>
+      <script>
+          let name = prompt("Enter your name:");
+          let adderess = prompt("Enter your address:");
+          alert("Hello " + name + ", your address is: " + adderess);
+          console.log("User's address is: " + adderess);
+          console.log("User's name is: " + name);
+      </script>
+
+    <button onclick="handleClick()">Click Me</button>
+    <p id="message">Original text</p>
+
+    <script>
+      function handleClick() {
+        console.log("Button was clicked!");
+        document.getElementById("message").innerText = "Text has been changed!";
+      }
+    </script>
+  </body>
+  </html>

@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <form id = "mailform">
+        <input type="email" id="email" placeholder="Enter your email">
+        <button type="submit">Submit</button>
+    </form>
+    <script>
+        // Rahul Malani
+        document.getElementById("mailform").addEventListener("submit", function(event) {
+            event.preventDefault(); 
+            let email = document.getElementById("email").value;
+            if (email.includes("@") && email.includes(".")) {
+                alert("Valid email: " + email);
+            } else {
+                alert("Invalid email format. Please enter a valid email.");
+            }
+        });
+    </script>
+  <h2>Select Your Gender:</h2>
+  <label><input type="radio" name="gender" value="Male"> Male</label><br>
+  <label><input type="radio" name="gender" value="Female"> Female</label><br>
+  <label><input type="radio" name="gender" value="Other"> Other</label>
+
+  <h2>Select Your Hobbies:</h2>
+  <label><input type="checkbox" name="hobby" value="Reading"> Reading</label><br>
+  <label><input type="checkbox" name="hobby" value="Sports"> Sports</label><br>
+  <label><input type="checkbox" name="hobby" value="Music"> Music</label><br>
+  <label><input type="checkbox" name="hobby" value="Traveling"> Traveling</label><br>
+
+  <br>
+  <button onclick="showSelections()">Show Selected Values</button>
+
+  <h3>Selected Information:</h3>
+  <p id="output"></p>
+
+  <script>
+    function showSelections() {
+      let gender = document.querySelector('input[name="gender"]:checked');
+      let selectedGender = gender ? gender.value : "None";
+      let hobbyNodes = document.querySelectorAll('input[name="hobby"]:checked');
+      let selectedHobbies = Array.from(hobbyNodes).map(hobby => hobby.value);
+      // Rahul Malani
+      document.getElementById("output").innerHTML =
+        "<strong>Gender:</strong> " + selectedGender + "<br>" +
+        "<strong>Hobbies:</strong> " + (selectedHobbies.length > 0 ? selectedHobbies.join(", ") : "None");
+    }
+  </script>
+    <!DOCTYPE html>
+<input type="file" accept="image/*" onchange="previewImage(event)">
+<br>
+<img id="preview">
+
+<script>
+  function previewImage(event) {
+    var file = event.target.files[0];
+    document.getElementById("preview").src = URL.createObjectURL(file);
+  }
+</script>
+    <form id-="nameForm">
+        <input type="text" id="nameInput" placeholder="Enter your name">
+        <input type ="number" id = "marksInput" placeholder="Enter your marks">
+        <button type="submit">Submit</button>
+    </form>
+    <script>
+        const params = new URLSearchParams(window.location.search);
+        const name = params.get('name');
+        const marks = params.get('marks');
+        if (name && marks) {
+            alert("Name: " + name + ", Marks: " + marks);
+        }
+    </script>
+
+
+</body>
+</html>

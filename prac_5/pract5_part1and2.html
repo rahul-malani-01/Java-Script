@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+        // Rahul Malani
+        let ages = [12, 17, 22, 30, 45, 60];
+        console.log("original ages:", ages);
+        ages.push(75);
+        console.log("after push(75):", ages);
+        ages.pop();
+        console.log("after pop():", ages);
+        console.log("length of the array:", ages.length);
+        let cubes = ages.map(age => age ** 3);
+        console.log("cubes of ages:", cubes);
+    </script>
+    console.log("--------------------------------------------------");
+    <script>
+        // Rahul Malani
+        let students = [
+            {id : 1, name: "Alice", marks: 85},
+            {id : 2, name: "Bob", marks: 92},
+            {id : 3, name: "Charlie", marks: 78},
+            {id : 4, name: "David", marks: 88},
+        ]
+        let studentNames = students.map(student => student.name);
+        console.log("Student Names:", studentNames);
+        let highScorers = students.filter(student => student.marks > 50);
+        console.log("Students with marks > 50:", highScorers);
+        let averageMarks = students.reduce((sum, student) => sum + student.marks, 0) / students.length;
+        console.log("Average Marks:", averageMarks);
+        console.log("students report cards: ")
+        students.forEach(student => {
+            console.log(`ID: ${student.id}, Name: ${student.name}, Marks: ${student.marks}`);
+        });
+    </script>
+</body>
+</html>

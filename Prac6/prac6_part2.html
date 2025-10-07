@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+        let mobileRegex = /^[6-9]\d{9}$/;
+console.log(mobileRegex.test("9876543210"));
+console.log(mobileRegex.test("1234567890"));
+
+let text = "Today's date is 12/09/2025 and tomorrow will be 13/09/2025.";
+let dateRegex = /\d{2}\/\d{2}\/\d{4}/g;
+console.log(text.match(dateRegex));
+
+let passwordRegex = /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@$!%*?&])[A-Za-z\d@$!%*?&]{8,}$/;
+console.log(passwordRegex.test("StrongPass1!"));
+console.log(passwordRegex.test("weakpass"));
+
+let dupText = "This is is a test test";
+let dupRegex = /\b(\w+)\s+\1\b/g;
+console.log([...dupText.matchAll(dupRegex)].map(match => match[1]));
+
+let tweet = "Learning #JavaScript is #fun and #exciting!";
+let hashtags = tweet.match(/#[A-Za-z0-9_]+/g);
+console.log(hashtags);
+
+    </script>
+</body>
+</html>

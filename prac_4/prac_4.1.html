@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h1>Task 1</h1>
+    <script>
+        function Gnum(num1 , num2){
+            num1 > num2 ? document.write(`The greater number is ${num1}`) : document.write(`The greater number is ${num2}`);
+        }
+        num1 = parseInt(prompt("Enter first number:"));
+        num2 = parseInt(prompt("Enter second number:"));
+        Gnum(num1,num2);
+    </script>
+    <h1>Task 2</h1>
+    <script>
+    const factorial = function fact(n){
+            if (n === 0 || n === 1) {
+                return 1;
+            } else {
+                return n * fact(n - 1);
+            }
+        }
+        const num = parseInt(prompt("Enter a number to calculate its factorial:"));
+        document.write(`The factorial of ${num} is ${factorial(num)}.`);
+        </script>
+    <h1>Task 3</h1>
+    <script>
+        const check = (word) => {
+            word.toLowerCase().includes("javascript") ? document.write("Correct") : document.write("Incorrect");
+        }
+        check("JavaScript is a programming language.");
+    </script>
+    <h1>Task 4</h1>
+    <script>
+    function secretMessageClosure(secret, password) {
+        return function(pass) {
+            if (pass === password) {
+                return secret;
+            } else {
+                return "Incorrect password.";
+            }
+        }
+    }
+
+    const getSecret = secretMessageClosure("This is a secret message!", "12345");
+    const userPassword = prompt("Enter the password to reveal the secret message:");
+    document.write(getSecret(userPassword));
+    </script>
+</body>
+</html>

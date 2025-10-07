@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+        function chatbotResponse(sentiment, keyword) {
+  let response = "";
+  sentiment = Number(sentiment);
+  keyword = keyword ? keyword.toLowerCase() : "";
+
+  if (sentiment >= 7) {
+    if (keyword === "excited" || keyword === "happy" || keyword === "relieved") {
+      response = "That's awesome to hear! What made you feel this way?";
+    } else if (keyword === "tired") {
+      response = "You sound happy but maybe a bit worn out. Want to talk about it?";
+    } else {
+      response = "Glad you're feeling positive! 😊";
+    }
+  } else if (sentiment <= -7) {
+    if (keyword === "angry") {
+      response = "That sounds frustrating. Want to vent a bit?";
+    } else if (keyword === "confused") {
+      response = "Let’s try to make sense of it together. What's on your mind?";
+    } else {
+      response = "I'm here for you. Want to share what's bothering you?";
+    }
+  } else if (sentiment > -7 && sentiment < 7) {
+    if (keyword === "confused") {
+      response = "Sounds like things are a bit unclear. Want help sorting it out?";
+    } else if (keyword === "tired") {
+      response = "Maybe you need a break. Want to talk or just chill for a bit?";
+    } else if (keyword === "excited") {
+      response = "Ooh, something good is brewing! Tell me more!";
+    } else if (keyword) {
+      response = `Got it, you're feeling "${keyword}". Want to dive deeper into that?`;
+    } else {
+      response = "Hmm, I can't quite read that. How are you really feeling?";
+    }
+  } else {
+    response = "I'm not sure how you're feeling. Want to tell me more?";
+  }
+
+  return response;
+}
+
+const sentimentInput = prompt("Enter your sentiment score (−10 to +10):");
+const keywordInput = prompt("Enter a keyword describing how you feel (e.g. tired, confused, excited), or leave blank:");
+
+const answer = chatbotResponse(sentimentInput, keywordInput);
+alert(answer);
+
+    </script>
+</body>
+</html>

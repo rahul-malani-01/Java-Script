@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Task List</title>
+</head>
+<body>
+<h2>Task List</h2>
+<input type="text" id="taskInput" placeholder="Enter a task">
+<button onclick="addTask()">Add Task</button>
+<ul id="taskList"></ul>
+    <ul id="task-list">Rahul </ul>
+<script>
+const li = document.createElement('li');
+li.textContent = 'Buy groceries';
+document.getElementById('task-list').appendChild(li);
+</script>
+
+    <script>
+        //Rahul Malani
+        function addTask() {
+        const input = document.getElementById('taskInput');
+        const taskText = input.value.trim();
+
+        if (taskText === "") {
+            alert("Please enter a task!");
+            return;
+        }
+        const li = document.createElement('li');
+        const span = document.createElement('span');
+        span.textContent = taskText;
+        li.appendChild(span);
+
+        const editBtn = document.createElement('button');
+        editBtn.textContent = "Edit";
+        editBtn.onclick = function() {
+            const newTask = prompt("Edit your task:", span.textContent);
+            if (newTask !== null && newTask.trim() !== "") {
+            span.textContent = newTask;
+            }
+        };
+        li.appendChild(editBtn);
+        const deleteBtn = document.createElement('button');
+        deleteBtn.textContent = "Delete";
+        deleteBtn.onclick = function() {
+            li.remove();
+        };
+        li.appendChild(deleteBtn);
+        document.getElementById('taskList').appendChild(li);
+        input.value = "";
+        }
+    </script>
+</body>
+</html>

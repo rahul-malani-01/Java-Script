@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+        console.log("Task 1");
+        let arr1 = [0, 1, 2, 3, 4, 5 ,6, 7, 8, 9, 10];
+        for(let i=0;i<arr1.length;i++) {
+            if(i%2 === 0) {
+                console.log("Even value at index " + i + " is: " + arr1[i]);
+            }
+        }
+        console.log("Task 2");
+        // Rahul Malani
+        arr2 = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15];
+        sum1 = 0;
+        while(arr2.length >0){
+            let num = arr2.shift();
+            sum1 += num;
+        }
+        console.log("Sum of numbers from 1 to 15 is: " + sum1);
+        console.log("Task 3");
+        let arr = [10, 20, 30, 40, 50];
+        let reversed = [];
+        let i = arr.length - 1;
+
+        do {
+            reversed.push(arr[i]);
+            i--;
+        } while (i >= 0);
+
+        console.log("Original Array:", arr);
+        console.log("Reversed Array:", reversed);
+
+    </script>
+</body>
+</html>

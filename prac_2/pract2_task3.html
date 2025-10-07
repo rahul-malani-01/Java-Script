@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+        function analyzeData(input) {
+    let type = '';
+    let mutable = false;
+
+    if (input === null) {
+        type = 'null';
+        mutable = false;
+    } else if (input === undefined) {
+        type = 'undefined';
+        mutable = false;
+    } else if (Array.isArray(input)) {
+        type = 'array';
+        mutable = true;
+    } else if (input && input.constructor === String) {
+        type = 'string';
+        mutable = false;
+    } else if (input && input.constructor === Number) {
+        type = 'number';
+        mutable = false;
+    } else if (input && input.constructor === Boolean) {
+        type = 'boolean';
+        mutable = false;
+    } else if (typeof Symbol !== "undefined" && input && input.constructor === Symbol) {
+        type = 'symbol';
+        mutable = false;
+    } else if (typeof BigInt !== "undefined" && input && input.constructor === BigInt) {
+        type = 'bigint';
+        mutable = false;
+    } else if (input && input.constructor === Function) {
+        type = 'function';
+        mutable = false;
+    } else if (input && input.constructor === Object) {
+        type = 'object';
+        mutable = true;
+    } else {
+        type = 'unknown';
+        mutable = false;
+    }
+}
+    let summary = `Input is of type "${type}". It is ${mutable ? 'mutable' : 'immutable'}.`;
+
+    console.log(`Type: ${type}`);
+    console.log(`Mutable: ${mutable}`);
+    console.log(summary);
+    </script>
+</body>
+</html>

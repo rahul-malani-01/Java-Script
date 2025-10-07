@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>My Portfolio</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+    }
+    header {
+      background: #333;
+      color: white;
+      padding: 20px;
+      text-align: center;
+    }
+    .container {
+      padding: 20px;
+    }
+    .profile {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 20px;
+    }
+    .profile img {
+      width: 150px;
+      border-radius: 50%;
+    }
+    .bio {
+      flex: 1;
+    }
+    .skills {
+      margin-top: 30px;
+    }
+    .skills ul {
+      list-style: none;
+      padding: 0;
+      display: flex;
+      gap: 15px;
+      flex-wrap: wrap;
+    }
+    .skills li {
+      background: #eee;
+      padding: 10px 15px;
+      border-radius: 5px;
+    }
+    form {
+      margin-top: 30px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    input, textarea {
+      padding: 10px;
+      border: 1px solid #999;
+      border-radius: 5px;
+    }
+    button {
+      padding: 10px;
+      background: #28a745;
+      color: white;
+      border: none;
+      border-radius: 5px;
+    }
+    footer {
+      background: #333;
+      color: white;
+      text-align: center;
+      padding: 15px;
+      margin-top: 30px;
+    }
+
+    @media (max-width: 600px) {
+      .profile {
+        flex-direction: column;
+        text-align: center;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Rahul Malani</h1>
+    <p>Web Developer & Designer</p>
+  </header>
+  <div class="container">
+    <div class="profile">
+      <img src="rahul_photo.jpg" alt="Profile Image">
+      <div class="bio">
+        <h2>About Me</h2>
+        <p>Hi! I'm Rahul, a passionate web developer who loves building responsive and interactive websites. I specialize in front-end development with HTML, CSS, and JavaScript.</p>
+      </div>
+    </div>
+    <div class="skills">
+      <h2>My Skills</h2>
+      <ul>
+        <li>HTML</li>
+        <li>CSS</li>
+        <li>JavaScript</li>
+        <li>React</li>
+        <li>Git</li>
+        <li>Responsive Design</li>
+        <li>ML</li>
+        <li>Python</li>
+      </ul>
+    </div>
+    <form>
+      <h2>Contact Me</h2>
+      <input type="text" placeholder="Your Name" required>
+      <input type="email" placeholder="Your Email" required>
+      <textarea rows="4" placeholder="Your Message" required></textarea>
+      <button type="submit">Send Message</button>
+    </form>
+  </div>
+  <footer>
+    <p>&copy; 2025 Rahul Malani. All rights reserved.</p>
+  </footer>
+</body>
+</html>

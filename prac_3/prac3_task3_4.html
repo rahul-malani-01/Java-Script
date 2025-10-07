@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+        let a = prompt("Enter a traffic light color: ");
+        switch(a) {
+            case 'red':
+                console.log("Stop");
+                break;
+            case 'yellow':
+                console.log("Caution");
+                break;
+            case 'green':
+                console.log("Go");
+                break;
+            default:
+                console.log("Invalid color");
+        }
+    </script>
+    <!-- Rahul Malani prac3_task3_4.html -->
+    <script>
+        let TT = prompt("Enter the type of Transaction: ");
+        let CB = 1000;
+        switch(TT) {
+            case 'withdraw':
+                let amount = prompt("Enter the amount to withdraw:");
+                if (amount <= CB) {
+                    CB -= amount;
+                    console.log(`Withdrawal successful. New balance: ${CB}`);
+                } else {
+                    console.log("Insufficient balance.");
+                }
+                break;
+            case 'deposit':
+                console.log("You have chosen to deposit money.");
+                let depositAmount = prompt("Enter the amount to deposit:");
+                CB += Number(depositAmount);
+                console.log(`Deposit successful. New balance: ${CB}`);
+                break;
+            case 'Current Balance':
+                console.log(`Your current balance is: ${CB}`);
+                break;
+            default:
+                console.log("Invalid transaction type");
+        }
+    </script>
+</body>
+</html>

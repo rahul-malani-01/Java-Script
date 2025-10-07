@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Cart Total Calculator</title>
+</head>
+<body>
+<script>
+    let cart = [];
+    let addMore = true;
+
+    while (addMore) {
+    let input = prompt("Enter item details (name, price, qty, category) or type 'done':");
+    if (!input || input.toLowerCase() === "done") {
+        addMore = false;
+    } else {
+        let [name, price, qty, category] = input.split(",").map(v => v.trim());
+        cart.push({ 
+        id: cart.length + 1, 
+        name, 
+        price: Number(price), 
+        qty: Number(qty), 
+        category 
+        });
+    }
+    }
+
+    let itemTotals = cart.map(item => item.price * item.qty);
+    let discountedItemTotals = cart.map(item => {
+    let subtotal = item.price * item.qty;
+    if (item.qty >= 3) subtotal -= subtotal * 0.05;
+    return subtotal;
+    });
+
+    let stationeryItems = cart.filter(item => item.category === "stationery");
+    let stationeryTotal = stationeryItems.reduce((sum, item) => sum + (item.price * item.qty), 0);
+    let stationeryDiscount = stationeryTotal > 200 ? stationeryTotal * 0.10 : 0;
+
+    let subtotal = itemTotals.reduce((sum, val) => sum + val, 0);
+    let itemDiscountTotal = itemTotals.reduce((sum, original, index) => sum + (original - discountedItemTotals[index]), 0);
+    let finalTotal = subtotal - itemDiscountTotal - stationeryDiscount;
+
+    document.write("<h3>------ Receipt ------</h3>");
+    cart.forEach(item => {
+    let subtotalItem = item.price * item.qty;
+    let discountApplied = item.qty >= 3;
+    document.write(`Item: ${item.name} (x${item.qty}) = ${subtotalItem}${discountApplied ? " → discount applied" : ""}<br>`);
+    });
+
+    document.write("<hr>");
+    document.write("Subtotal: " + subtotal + "<br>");
+    document.write("Item Discounts: " + itemDiscountTotal.toFixed(2) + "<br>");
+    document.write("Stationery Discount: " + stationeryDiscount.toFixed(2) + "<br>");
+    document.write("<strong>Final Total: " + finalTotal.toFixed(2) + "</strong>");
+    </script>
+</body>
+</html>

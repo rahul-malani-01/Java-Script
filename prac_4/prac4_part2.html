@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+        // Rahul Malani
+        function reverseNumber(num) {
+    if (typeof num !== "number" || isNaN(num)) {
+        throw new Error("Invalid number input");
+    }
+
+    let isNegative = num < 0;
+    let reversed = parseInt(Math.abs(num).toString().split("").reverse().join(""));
+    return isNegative ? -reversed : reversed;
+}
+
+console.log("Reversed -123:", reverseNumber(-123)); // -321
+console.log("Reversed 456:", reverseNumber(456));
+    </script>
+    <script>
+        function isWordPalindrome(str) {
+    if (typeof str !== "string") {
+        throw new Error("Input must be a string");
+    }
+
+    let cleaned = str.toLowerCase().replace(/[^a-z0-9]/g, ""); 
+    let reversed = cleaned.split("").reverse().join("");
+    return cleaned === reversed;
+}
+console.log("madam:", isWordPalindrome("madam"));   
+console.log("hello:", isWordPalindrome("hello"));   
+console.log("Racecar:", isWordPalindrome("Racecar")); 
+// Rahul Malani
+    </script>
+    <script>
+        function safeSqrt(num) {
+    try {
+        if (typeof num !== "number" || isNaN(num)) {
+            throw new Error("Input must be a valid number");
+        }
+        if (num < 0) {
+            throw new Error("Cannot calculate square root of negative numbers");
+        }
+        return Math.sqrt(num);
+    } catch (err) {
+        return "Error: " + err.message;
+    }
+}
+console.log("Sqrt(25):", safeSqrt(25));
+console.log("Sqrt(-9):", safeSqrt(-9));
+console.log("Sqrt('abc'):", safeSqrt("abc"));
+    </script>
+    <script>
+        // Rahul Malani
+const isPrime = (num) => {
+    try {
+        if (typeof num !== "number" || isNaN(num) || !Number.isInteger(num)) {
+            throw new Error("Input must be a valid integer");
+        }
+        if (num < 2) return false;
+        for (let i = 2; i <= Math.sqrt(num); i++) {
+            if (num % i === 0) return false;
+        }
+        return true;
+    } catch (err) {
+        console.log("Error:", err.message);
+        return false;
+    }
+};
+
+console.log("isPrime(7):", isPrime(7));
+console.log("isPrime(10):", isPrime(10));
+console.log("isPrime('abc'):", isPrime("abc"));
+    </script>
+</body>
+</html>

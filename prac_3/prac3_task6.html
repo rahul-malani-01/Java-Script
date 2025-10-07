@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>NPC Decision Logic</title>
+</head>
+<body>
+<!-- Rahul Malani prac3_task_6 -->
+<script>
+    var health = parseInt(prompt("Enter player health (0-100):"));
+    var reputation = parseInt(prompt("Enter player reputation (-50 to +50):"));
+    var inventory = prompt("Enter inventory item(s) (e.g. sword, magic ring, legendary item):").toLowerCase();
+    var attacked = prompt("Did the player attack the NPC before? (yes/no):").toLowerCase();
+
+    var result = "";
+
+    if (health < 30 && reputation > 20) {
+        result = "NPC decides to help the weak but honorable player.";
+    } else if (reputation < -40 && inventory.includes("legendary")) {
+        result = "NPC is fearful and avoids the dangerous but powerful player.";
+    } else if (health > 80 && attacked === "yes") {
+        result = "NPC stays hostile, preparing for another attack.";
+    } else {
+        if (reputation > 20) {
+            result = "NPC greets the friendly player and offers help.";
+        } else if (reputation < -30) {
+            result = "NPC is hostile and refuses to cooperate.";
+        } else {
+            result = "NPC is cautious and watches the player closely.";
+        }
+    }
+
+    alert("NPC Reaction: " + result);
+</script>
+
+</body>
+</html>

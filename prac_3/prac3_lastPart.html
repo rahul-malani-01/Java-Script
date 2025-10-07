@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <input type = "text" id = "name">
+    <button onclick = "getRahul()">Click Me</button>
+    <br>
+    <script>
+        function getRahul(){
+            let name = document.getElementById("name").value;
+            alert("Hello!!!" + name)
+        }
+    </script>
+    <br>
+    <input type = "text" id = "liveInput" placeholder="Enter some text">
+    <p id = "displayText"></p>
+    <script>
+        document.getElementById("liveInput").addEventListener("input", function() {
+            let inputText = document.getElementById("liveInput").value;
+            document.getElementById("displayText").innerText = inputText;
+        });
+    </script>
+    <br>
+    <input type = "number" id = "num1" placeholder="Enter your score ">
+    <button onclick = "getScore()">Get Grade</button>
+    <script>
+        function getScore() {
+            let score = document.getElementById("num1").value;
+            if (score >= 90) {
+                alert("You got an A");
+            } else if (score >= 80) {
+                alert("You got a B");
+            } else if (score >= 70) {
+                alert("You got a C");
+            } else if (score >= 60) {
+                alert("You got a D");
+            } else {
+                alert("You got an F");
+            }
+        }
+    </script>
+    <br>
+    <br>
+    <form id = "myform">
+        <input type="text" id="username" placeholder="Enter your username">
+        <input type="password" id="password" placeholder="Enter your password">
+        <button type="submit">Submit</button>
+    </form>
+    <script>
+        document.getElementById("myform").addEventListener("submit", function(event) {
+            event.preventDefault(); // Prevent form submission
+            let username = document.getElementById("username").value;
+            let password = document.getElementById("password").value;
+            alert("Username: " + username + "\nPassword: " + password);
+        });
+        // Rahul Malani
+    </script>
+    <br>
+    <input type = "file" id = "fileInput"> 
+    <script>
+        document.getElementById("fileInput").addEventListener("change", function(){
+            const  file = this.files[0];
+            alert("File selected: " + file.name);
+        }) ;
+    </script>
+    <br>
+</body>
+</html>
