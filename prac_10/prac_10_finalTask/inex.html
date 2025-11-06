@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Product Inventory Dashboard</title>
+  <link rel="stylesheet" href="styles.css">
+  <!-- jQuery CDN (required for $.getJSON demo) -->
+  <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+</head>
+<body>
+  <div class="container">
+    <h1>Product Inventory Dashboard</h1>
+
+    <div class="controls">
+      <label for="categorySelect">Filter by Category:</label>
+      <select id="categorySelect">
+        <option value="all">All</option>
+      </select>
+
+      <label for="searchInput">Search by name:</label>
+      <input id="searchInput" type="text" placeholder="Type product name...">
+    </div>
+
+    <div class="add-form">
+      <h3>Add Temporary Product (client-side only)</h3>
+      <input id="addName" type="text" placeholder="Name">
+      <input id="addCategory" type="text" placeholder="Category">
+      <input id="addPrice" type="number" placeholder="Price">
+      <input id="addStock" type="number" placeholder="Stock">
+      <button id="addBtn">Add Product</button>
+    </div>
+
+    <section>
+      <h2>Table — loaded with fetch()</h2>
+      <table id="fetchTable">
+        <thead>
+          <tr><th>ID</th><th>Name</th><th>Category</th><th>Price</th><th>Stock</th></tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+      <p id="fetchCount" class="count"></p>
+    </section>
+
+    <section>
+      <h2>Table — loaded with $.getJSON()</h2>
+      <table id="jqTable">
+        <thead>
+          <tr><th>ID</th><th>Name</th><th>Category</th><th>Price</th><th>Stock</th></tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+      <p id="jqCount" class="count"></p>
+    </section>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

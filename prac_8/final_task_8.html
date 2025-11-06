@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FitZone Gym Admission Form</title>
+</head>
+<body style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto; padding: 20px; background-color: #f5f5f5;">
+    <div style="background-color: white; padding: 30px; border-radius: 10px; box-shadow: 0 0 10px rgba(0,0,0,0.1);">
+        <h1 style="text-align: center; color: #333; margin-bottom: 30px;">FitZone Gym Admission Form</h1>
+        <form id="gymForm" name="gymForm">
+            <div style="margin-bottom: 20px;">
+                <label for="fullName" style="display: block; margin-bottom: 5px; font-weight: bold; color: #555;">Full Name:</label>
+                <input type="text" id="fullName" name="fullName" required style="width: 100%; padding: 10px; border: 2px solid #ddd; border-radius: 5px; font-size: 16px; transition: border-color 0.3s; box-sizing: border-box;">
+                <div id="fullNameMessage" style="font-size: 14px; margin-top: 5px; min-height: 20px;"></div>
+            </div>
+
+            <div style="margin-bottom: 20px;">
+                <label for="email" style="display: block; margin-bottom: 5px; font-weight: bold; color: #555;">Email:</label>
+                <input type="email" id="email" name="email" required style="width: 100%; padding: 10px; border: 2px solid #ddd; border-radius: 5px; font-size: 16px; transition: border-color 0.3s; box-sizing: border-box;">
+                <div id="emailMessage" style="font-size: 14px; margin-top: 5px; min-height: 20px;"></div>
+            </div>
+
+            <div style="margin-bottom: 20px;">
+                <label for="age" style="display: block; margin-bottom: 5px; font-weight: bold; color: #555;">Age:</label>
+                <input type="number" id="age" name="age" min="18" max="60" required style="width: 100%; padding: 10px; border: 2px solid #ddd; border-radius: 5px; font-size: 16px; transition: border-color 0.3s; box-sizing: border-box;">
+                <div id="ageMessage" style="font-size: 14px; margin-top: 5px; min-height: 20px;"></div>
+            </div>
+
+            <div style="margin-bottom: 20px;">
+                <label style="display: block; margin-bottom: 5px; font-weight: bold; color: #555;">Gender:</label>
+                <div style="display: flex; gap: 15px; margin-top: 5px;">
+                    <label style="font-weight: normal; display: flex; align-items: center; gap: 5px;"><input type="radio" name="gender" value="male"> Male</label>
+                    <label style="font-weight: normal; display: flex; align-items: center; gap: 5px;"><input type="radio" name="gender" value="female"> Female</label>
+                    <label style="font-weight: normal; display: flex; align-items: center; gap: 5px;"><input type="radio" name="gender" value="other"> Other</label>
+                </div>
+                <div id="genderMessage" style="font-size: 14px; margin-top: 5px; min-height: 20px;"></div>
+            </div>
+
+            <div style="margin-bottom: 20px;">
+                <label for="membership" style="display: block; margin-bottom: 5px; font-weight: bold; color: #555;">Membership Type:</label>
+                <select id="membership" name="membership" required style="width: 100%; padding: 10px; border: 2px solid #ddd; border-radius: 5px; font-size: 16px; transition: border-color 0.3s; box-sizing: border-box;">
+                    <option value="">Select Membership</option>
+                    <option value="monthly">Monthly</option>
+                    <option value="quarterly">Quarterly</option>
+                    <option value="yearly">Yearly</option>
+                </select>
+                <div id="membershipMessage" style="font-size: 14px; margin-top: 5px; min-height: 20px;"></div>
+            </div>
+
+            <div style="margin-bottom: 20px;">
+                <label for="password" style="display: block; margin-bottom: 5px; font-weight: bold; color: #555;">Password:</label>
+                <input type="password" id="password" name="password" required style="width: 100%; padding: 10px; border: 2px solid #ddd; border-radius: 5px; font-size: 16px; transition: border-color 0.3s; box-sizing: border-box;">
+                <div id="passwordMessage" style="font-size: 14px; margin-top: 5px; min-height: 20px;"></div>
+            </div>
+
+            <div style="margin-bottom: 20px;">
+                <label for="confirmPassword" style="display: block; margin-bottom: 5px; font-weight: bold; color: #555;">Confirm Password:</label>
+                <input type="password" id="confirmPassword" name="confirmPassword" required style="width: 100%; padding: 10px; border: 2px solid #ddd; border-radius: 5px; font-size: 16px; transition: border-color 0.3s; box-sizing: border-box;">
+                <div id="confirmPasswordMessage" style="font-size: 14px; margin-top: 5px; min-height: 20px;"></div>
+            </div>
+
+            <div style="margin-bottom: 20px;">
+                <label for="phone" style="display: block; margin-bottom: 5px; font-weight: bold; color: #555;">Phone:</label>
+                <input type="text" id="phone" name="phone" required style="width: 100%; padding: 10px; border: 2px solid #ddd; border-radius: 5px; font-size: 16px; transition: border-color 0.3s; box-sizing: border-box;">
+                <div id="phoneMessage" style="font-size: 14px; margin-top: 5px; min-height: 20px;"></div>
+            </div>
+
+            <div style="margin-bottom: 20px;">
+                <label for="dob" style="display: block; margin-bottom: 5px; font-weight: bold; color: #555;">Date of Birth:</label>
+                <input type="date" id="dob" name="dob" required style="width: 100%; padding: 10px; border: 2px solid #ddd; border-radius: 5px; font-size: 16px; transition: border-color 0.3s; box-sizing: border-box;">
+                <div id="dobMessage" style="font-size: 14px; margin-top: 5px; min-height: 20px;"></div>
+            </div>
+
+            <div style="margin-bottom: 20px;">
+                <label for="profilePhoto" style="display: block; margin-bottom: 5px; font-weight: bold; color: #555;">Profile Photo:</label>
+                <input type="file" id="profilePhoto" name="profilePhoto" accept=".jpg,.jpeg,.png" required style="width: 100%; padding: 10px; border: 2px solid #ddd; border-radius: 5px; font-size: 16px; transition: border-color 0.3s; box-sizing: border-box;">
+                <div id="profilePhotoMessage" style="font-size: 14px; margin-top: 5px; min-height: 20px;"></div>
+            </div>
+
+            <div style="margin-bottom: 20px;">
+                <div style="display: flex; align-items: center; gap: 10px;">
+                    <input type="checkbox" id="terms" name="terms" required>
+                    <label for="terms" style="font-weight: bold; color: #555;">I agree to the terms & conditions</label>
+                </div>
+                <div id="termsMessage" style="font-size: 14px; margin-top: 5px; min-height: 20px;"></div>
+            </div>
+
+            <div style="display: flex; gap: 15px; margin-top: 30px;">
+                <button type="submit" id="submitBtn" style="padding: 12px 30px; border: none; border-radius: 5px; font-size: 16px; cursor: pointer; flex: 1; transition: background-color 0.3s; background-color: #4CAF50; color: white;">Submit</button>
+                <button type="reset" id="resetBtn" style="padding: 12px 30px; border: none; border-radius: 5px; font-size: 16px; cursor: pointer; flex: 1; transition: background-color 0.3s; background-color: #ff9800; color: white;">Reset</button>
+            </div>
+        </form>
+        
+        <div id="successMessage" style="background-color: #4CAF50; color: white; padding: 15px; border-radius: 5px; text-align: center; margin-top: 20px; display: none;">
+            Form submitted successfully! Welcome to FitZone Gym.
+        </div>
+    </div>
+
+    <script>
+        const form = document.forms['gymForm'];
+        const elements = form.elements;
+        
+        console.log('Total form elements:', form.length);
+
+        function validateFullName() {
+            const name = form.fullName.value.trim();
+            const message = document.getElementById('fullNameMessage');
+            const field = form.fullName;
+            
+            if (name.length < 3) {
+                field.style.borderColor = '#f44336';
+                message.textContent = '✘ Name must be at least 3 characters';
+                message.style.color = '#f44336';
+                return false;
+            }
+            
+            if (!/^[A-Za-z\s]+$/.test(name)) {
+                field.style.borderColor = '#f44336';
+                message.textContent = '✘ Name can only contain alphabets';
+                message.style.color = '#f44336';
+                return false;
+            }
+            
+            field.style.borderColor = '#4CAF50';
+            message.textContent = '✔ Valid name';
+            message.style.color = '#4CAF50';
+            return true;
+        }
+
+        function validateEmail() {
+            const email = form.email.value.trim();
+            const message = document.getElementById('emailMessage');
+            const field = form.email;
+            
+            if (!email) {
+                field.style.borderColor = '#f44336';
+                message.textContent = '✘ Email is required';
+                message.style.color = '#f44336';
+                return false;
+            }
+            
+            const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            if (!emailRegex.test(email)) {
+                field.style.borderColor = '#f44336';
+                message.textContent = '✘ Invalid email format';
+                message.style.color = '#f44336';
+                return false;
+            }
+            
+            field.style.borderColor = '#4CAF50';
+            message.textContent = '✔ Valid email';
+            message.style.color = '#4CAF50';
+            return true;
+        }
+
+        function validateAge() {
+            const age = parseInt(form.age.value);
+            const message = document.getElementById('ageMessage');
+            const field = form.age;
+            
+            if (isNaN(age) || age < 18 || age > 60) {
+                field.style.borderColor = '#f44336';
+                message.textContent = '✘ Age must be between 18 and 60';
+                message.style.color = '#f44336';
+                return false;
+            }
+            
+            field.style.borderColor = '#4CAF50';
+            message.textContent = '✔ Valid age';
+            message.style.color = '#4CAF50';
+            return true;
+        }
+
+        function validateGender() {
+            const gender = form.gender.value;
+            const message = document.getElementById('genderMessage');
+            
+            if (!gender) {
+                message.textContent = '✘ Please select your gender';
+                message.style.color = '#f44336';
+                return false;
+            }
+            
+            message.textContent = '✔ Gender selected';
+            message.style.color = '#4CAF50';
+            return true;
+        }
+
+        function validateMembership() {
+            const membership = form.membership.value;
+            const message = document.getElementById('membershipMessage');
+            const field = form.membership;
+            
+            if (!membership) {
+                field.style.borderColor = '#f44336';
+                message.textContent = '✘ Please select membership type';
+                message.style.color = '#f44336';
+                return false;
+            }
+            
+            field.style.borderColor = '#4CAF50';
+            message.textContent = '✔ Membership selected';
+            message.style.color = '#4CAF50';
+            return true;
+        }
+
+        function validatePassword() {
+            const password = form.password.value;
+            const message = document.getElementById('passwordMessage');
+            const field = form.password;
+            
+            if (password.length < 8) {
+                field.style.borderColor = '#ff9800';
+                message.textContent = '✘ Password must be at least 8 characters';
+                message.style.color = '#f44336';
+                return false;
+            }
+            
+            const hasUpperCase = /[A-Z]/.test(password);
+            const hasLowerCase = /[a-z]/.test(password);
+            const hasNumbers = /\d/.test(password);
+            const hasSpecialChar = /[!@#$%^&*(),.?":{}|<>]/.test(password);
+            
+            if (!hasUpperCase || !hasLowerCase || !hasNumbers || !hasSpecialChar) {
+                field.style.borderColor = '#ff9800';
+                message.textContent = '✘ Must include uppercase, lowercase, number, and special character';
+                message.style.color = '#f44336';
+                return false;
+            }
+            
+            field.style.borderColor = '#4CAF50';
+            message.textContent = '✔ Strong password';
+            message.style.color = '#4CAF50';
+            return true;
+        }
+
+        function validateConfirmPassword() {
+            const password = form.password.value;
+            const confirmPassword = form.confirmPassword.value;
+            const message = document.getElementById('confirmPasswordMessage');
+            const field = form.confirmPassword;
+            
+            if (password !== confirmPassword) {
+                field.style.borderColor = '#f44336';
+                message.textContent = '✘ Passwords do not match';
+                message.style.color = '#f44336';
+                return false;
+            }
+            
+            field.style.borderColor = '#4CAF50';
+            message.textContent = '✔ Passwords match';
+            message.style.color = '#4CAF50';
+            return true;
+        }
+
+        function validatePhone() {
+            const phone = form.phone.value.trim();
+            const message = document.getElementById('phoneMessage');
+            const field = form.phone;
+            
+            if (!/^\d{10}$/.test(phone)) {
+                field.style.borderColor = '#f44336';
+                message.textContent = '✘ Phone must be exactly 10 digits';
+                message.style.color = '#f44336';
+                return false;
+            }
+            
+            field.style.borderColor = '#4CAF50';
+            message.textContent = '✔ Valid phone number';
+            message.style.color = '#4CAF50';
+            return true;
+        }
+
+        function validateDOB() {
+            const dob = new Date(form.dob.value);
+            const today = new Date();
+            const message = document.getElementById('dobMessage');
+            const field = form.dob;
+            
+            if (dob > today) {
+                field.style.borderColor = '#f44336';
+                message.textContent = '✘ Date of birth cannot be in the future';
+                message.style.color = '#f44336';
+                return false;
+            }
+            
+            field.style.borderColor = '#4CAF50';
+            message.textContent = '✔ Valid date of birth';
+            message.style.color = '#4CAF50';
+            return true;
+        }
+
+        function validateProfilePhoto() {
+            const file = form.profilePhoto.files[0];
+            const message = document.getElementById('profilePhotoMessage');
+            const field = form.profilePhoto;
+            
+            if (!file) {
+                field.style.borderColor = '#f44336';
+                message.textContent = '✘ Please select a profile photo';
+                message.style.color = '#f44336';
+                return false;
+            }
+            
+            const validTypes = ['image/jpeg', 'image/jpg', 'image/png'];
+            if (!validTypes.includes(file.type)) {
+                field.style.borderColor = '#f44336';
+                message.textContent = '✘ Only JPG/PNG files allowed';
+                message.style.color = '#f44336';
+                return false;
+            }
+            
+            if (file.size > 1024 * 1024) {
+                field.style.borderColor = '#f44336';
+                message.textContent = '✘ File size must be less than 1MB';
+                message.style.color = '#f44336';
+                return false;
+            }
+            
+            field.style.borderColor = '#4CAF50';
+            message.textContent = '✔ Valid profile photo';
+            message.style.color = '#4CAF50';
+            return true;
+        }
+
+        function validateTerms() {
+            const terms = form.terms.checked;
+            const message = document.getElementById('termsMessage');
+            
+            if (!terms) {
+                message.textContent = '✘ Please accept terms and conditions';
+                message.style.color = '#f44336';
+                return false;
+            }
+            
+            message.textContent = '✔ Terms accepted';
+            message.style.color = '#4CAF50';
+            return true;
+        }
+
+        function validateAll() {
+            const validations = [
+                validateFullName(),
+                validateEmail(),
+                validateAge(),
+                validateGender(),
+                validateMembership(),
+                validatePassword(),
+                validateConfirmPassword(),
+                validatePhone(),
+                validateDOB(),
+                validateProfilePhoto(),
+                validateTerms()
+            ];
+            
+            return validations.every(valid => valid);
+        }
+
+        function updateSubmitButton() {
+            const submitBtn = document.getElementById('submitBtn');
+            submitBtn.disabled = !validateAll();
+        }
+
+        form.fullName.addEventListener('input', function() {
+            validateFullName();
+            updateSubmitButton();
+        });
+
+        form.email.addEventListener('input', function() {
+            validateEmail();
+            updateSubmitButton();
+        });
+
+        form.age.addEventListener('input', function() {
+            validateAge();
+            updateSubmitButton();
+        });
+
+        const genderInputs = document.querySelectorAll('input[name="gender"]');
+        genderInputs.forEach(input => {
+            input.addEventListener('change', function() {
+                validateGender();
+                updateSubmitButton();
+            });
+        });
+
+        form.membership.addEventListener('change', function() {
+            validateMembership();
+            updateSubmitButton();
+        });
+
+        form.password.addEventListener('input', function() {
+            validatePassword();
+            validateConfirmPassword();
+            updateSubmitButton();
+        });
+
+        form.confirmPassword.addEventListener('input', function() {
+            validateConfirmPassword();
+            updateSubmitButton();
+        });
+
+        form.phone.addEventListener('input', function() {
+            validatePhone();
+            updateSubmitButton();
+        });
+
+        form.dob.addEventListener('change', function() {
+            validateDOB();
+            updateSubmitButton();
+        });
+
+        form.profilePhoto.addEventListener('change', function() {
+            validateProfilePhoto();
+            updateSubmitButton();
+        });
+
+        form.terms.addEventListener('change', function() {
+            validateTerms();
+            updateSubmitButton();
+        });
+
+        form.fullName.addEventListener('blur', validateFullName);
+        form.email.addEventListener('blur', validateEmail);
+        form.age.addEventListener('blur', validateAge);
+        form.password.addEventListener('blur', validatePassword);
+        form.confirmPassword.addEventListener('blur', validateConfirmPassword);
+        form.phone.addEventListener('blur', validatePhone);
+        form.dob.addEventListener('blur', validateDOB);
+
+        form.addEventListener('submit', function(event) {
+            event.preventDefault();
+            
+            if (validateAll()) {
+                document.getElementById('successMessage').style.display = 'block';
+                setTimeout(() => {
+                    document.getElementById('successMessage').style.display = 'none';
+                }, 5000);
+            }
+        });
+
+        form.addEventListener('reset', function() {
+            setTimeout(() => {
+                const messages = document.querySelectorAll('[id$="Message"]');
+                messages.forEach(msg => {
+                    msg.textContent = '';
+                    msg.style.color = '';
+                });
+                
+                const inputs = document.querySelectorAll('input, select');
+                inputs.forEach(input => {
+                    input.style.borderColor = '#ddd';
+                });
+                
+                document.getElementById('submitBtn').disabled = true;
+                document.getElementById('successMessage').style.display = 'none';
+            }, 0);
+        });
+
+        document.getElementById('submitBtn').disabled = true;
+    </script>
+</body>
+</html>

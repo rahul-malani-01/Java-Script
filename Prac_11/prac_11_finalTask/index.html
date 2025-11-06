@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Timers, Dynamic UI & Modular Design</title>
+    <style>
+        body { 
+            font-family: Arial, sans-serif; 
+            padding: 20px;
+            margin: 0;
+            transition: background 0.3s;
+            font-size: 16px;
+        }
+
+        /* Each class session block */
+        .session {
+            padding: 10px;
+            margin: 5px 0;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            transition: all 0.3s;
+            cursor: pointer;
+        }
+
+        /* Highlight active session */
+        .active {
+            background: #c8f7c5;
+            border-color: #2ecc71;
+        }
+
+        /* Countdown timer styles */
+        #countdown {
+            font-size: 1.2rem;
+            font-weight: bold;
+            margin: 15px 0;
+            padding: 10px;
+            border-radius: 5px;
+            text-align: center;
+        }
+
+        .countdown-normal {
+            color: #2c3e50;
+            background-color: #ecf0f1;
+        }
+
+        .countdown-warning {
+            color: #e74c3c;
+            background-color: #fadbd8;
+        }
+
+        /* Button styles */
+        button {
+            padding: 10px 20px;
+            background-color: #3498db;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            margin: 10px 0;
+            font-size: 16px;
+        }
+
+        button:hover {
+            background-color: #2980b9;
+        }
+
+        /* Responsive font size */
+        @media (max-width: 500px) {
+            body {
+                font-size: 14px;
+            }
+            h2 {
+                font-size: 1.4rem;
+            }
+            button {
+                font-size: 14px;
+                padding: 8px 16px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <h2>Class Scheduler (with Timers & Modules)</h2>
+
+    <!-- Add Session Button -->
+    <button id="addSessionBtn">Add Session</button>
+
+    <!-- Container for all sessions -->
+    <div id="sessions">
+        <div class="session" data-time="09:00">HTML Basics - 9:00 AM</div>
+        <div class="session" data-time="10:00">CSS Design - 10:00 AM</div>
+        <div class="session" data-time="11:00">JavaScript Logic - 11:00 AM</div>
+    </div>
+
+    <!-- Display countdown timer -->
+    <p id="countdown" class="countdown-normal"></p>
+
+    <!-- Main entry JavaScript file (module-based) -->
+    <script type="module" src="./main.js"></script>
+</body>
+</html>

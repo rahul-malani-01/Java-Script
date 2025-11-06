@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Personal Dashboard</title>
+<style>
+  body {
+    font-family: Verdana, sans-serif;
+    transition: all 0.4s ease;
+    text-align: center;
+    padding: 20px;
+  }
+  .dark { background-color: #121212; color: white; }
+  .light { background-color: #ffffff; color: black; }
+  #controls button, select, #controls input, #resetBtn {
+    margin: 6px;
+    padding: 8px 14px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+  }
+  #feedback { margin-top: 8px; }
+</style>
+</head>
+<body>
+  <h1 id="welcomeText">Welcome!</h1>
+  <div id="controls">
+    <input type="text" id="userName" placeholder="Enter your name">
+    <button id="saveUser">Save Name</button>
+    <button id="themeBtn">Switch Theme</button>
+    <select id="fontChooser">
+      <option value="small">Small</option>
+      <option value="medium">Medium</option>
+      <option value="large">Large</option>
+    </select>
+    <button id="resetBtn">Reset Preferences</button>
+  </div>
+
+  <p id="tabCounter"></p>
+
+  <h3>Feedback</h3>
+  <textarea id="feedback" rows="5" cols="40" placeholder="Your feedback..."></textarea>
+
+<script>
+/* ---------- Constants / keys ---------- */
+const THEME_KEY = "theme";            // chosen unified key
+const FONT_KEY = "fontSizePref";      // unified key for font choices
+const USER_KEY = "username";          // unified key for username
+const FEEDBACK_KEY = "feedbackText";  // session key for feedback
+const VISITS_KEY = "visits";          // session key for reload counter
+
+/* ---------- Utility: map font choice to actual CSS size ---------- */
+const fontMap = {
+  small: "14px",
+  medium: "18px",
+  large: "22px"
+};
+
+/* ---------- Theme setup (persistent) ---------- */
+// default to light
+let themeNow = localStorage.getItem(THEME_KEY) || "light";
+// ensure themeNow is either 'light' or 'dark'
+themeNow = (themeNow.toLowerCase() === "dark") ? "dark" : "light";
+// apply theme by setting the body's className (replace classes)
+document.body.className = themeNow;
+updateThemeButtonText();
+
+document.getElementById("themeBtn").addEventListener("click", () => {
+  // toggle
+  const isLight = document.body.classList.contains("light");
+  const newTheme = isLight ? "dark" : "light";
+  // set className so only the chosen theme class is present
+  document.body.className = newTheme;
+  localStorage.setItem(THEME_KEY, newTheme);
+  updateThemeButtonText();
+});
+
+function updateThemeButtonText() {
+  const btn = document.getElementById("themeBtn");
+  const current = document.body.classList.contains("light") ? "light" : "dark";
+  btn.innerText = `Switch Theme (current: ${current})`;
+}
+
+/* ---------- Font size (persistent) ---------- */
+const fSelect = document.getElementById("fontChooser");
+
+// load stored font choice (using the chosen unified key)
+const storedFontChoice = localStorage.getItem(FONT_KEY);
+if (storedFontChoice && fontMap[storedFontChoice]) {
+  document.body.style.fontSize = fontMap[storedFontChoice];
+  fSelect.value = storedFontChoice;
+} else {
+  // ensure default medium applied for nicer default look
+  document.body.style.fontSize = fontMap.medium;
+  fSelect.value = "medium";
+}
+
+fSelect.addEventListener("change", function () {
+  const fChoice = fSelect.value;
+  if (fontMap[fChoice]) {
+    document.body.style.fontSize = fontMap[fChoice];
+    localStorage.setItem(FONT_KEY, fChoice);
+  }
+});
+
+/* ---------- Username (persistent) ---------- */
+const nameInput = document.getElementById("userName");
+const welcomeText = document.getElementById("welcomeText");
+
+// show saved user on load if present
+const savedUser = localStorage.getItem(USER_KEY);
+if (savedUser) {
+  welcomeText.innerText = `Welcome, ${savedUser}`;
+  nameInput.value = savedUser;
+}
+
+document.getElementById("saveUser").addEventListener("click", () => {
+  const user = nameInput.value.trim();
+  if (user) {
+    localStorage.setItem(USER_KEY, user);
+    welcomeText.innerText = `Welcome, ${user}`;
+  } else {
+    // if user clears the field and clicks save, remove the stored username
+    localStorage.removeItem(USER_KEY);
+    welcomeText.innerText = "Welcome!";
+  }
+});
+
+/* ---------- Session Counter (tab-only) ---------- */
+// get current visits as number, default 0, then increment and store
+let visits = Number(sessionStorage.getItem(VISITS_KEY) || 0);
+visits = visits + 1;
+sessionStorage.setItem(VISITS_KEY, String(visits));
+document.getElementById("tabCounter").innerHTML =
+  `This tab has been refreshed ${visits} ${visits === 1 ? 'time' : 'times'}.`;
+
+/* ---------- Feedback (session-only) ---------- */
+const fb = document.getElementById("feedback");
+// restore saved draft from sessionStorage if any (textarea.value)
+const savedFeedback = sessionStorage.getItem(FEEDBACK_KEY);
+if (savedFeedback !== null) {
+  fb.value = savedFeedback;
+}
+fb.addEventListener("input", () => {
+  sessionStorage.setItem(FEEDBACK_KEY, fb.value);
+});
+
+/* ---------- Reset Preferences button ---------- */
+// clears only persistent storage (localStorage) and reloads the page.
+// It intentionally does NOT clear sessionStorage (so feedback and visits remain)
+document.getElementById("resetBtn").addEventListener("click", () => {
+  // remove the keys we used (safer than clearing EVERYTHING)
+  localStorage.removeItem(THEME_KEY);
+  localStorage.removeItem(FONT_KEY);
+  localStorage.removeItem(USER_KEY);
+  // reload page to apply defaults
+  location.reload();
+});
+</script>
+</body>
+</html>
